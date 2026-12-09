@@ -46,6 +46,8 @@ export default class WebGLApp {
     resize() {
         this.renderer.setSize(this.renderWidth, this.renderHeight);
 
+        this.scene.cameraManager.resize(this.renderWidth, this.renderHeight);
+
         // this.scene.resize(this.renderWidth, this.renderHeight);
     }
 

@@ -1,0 +1,9 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "types": ["vite/client"],
+        "noEmit": true
+    },
+    "include": ["main.ts", "src/**/*.ts", "vite-env.d.ts"]
+}
