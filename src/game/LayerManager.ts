@@ -31,9 +31,9 @@ export default class LayerManager extends EventEmitter {
 
     setLayer(layerIndex: number) {
         this.currentLayer = layerIndex;
-        if (this.currentLayer !== null) {
-            console.log(`Current layer set to: ${K7[this.currentLayer]} (index: ${this.currentLayer})`);
-        }
+        // if (this.currentLayer !== null) {
+        //     console.log(K7[this.currentLayer]);
+        // }
         this.trigger("layer-changed");
     }
 
@@ -61,9 +61,9 @@ export default class LayerManager extends EventEmitter {
             return;
         }
         this.savedLayer = this.currentLayer;
-        if (this.savedLayer !== null) {
-            console.log(`Current layer saved: ${K7[this.savedLayer]} (index: ${this.savedLayer})`);
-        }
+        // if (this.savedLayer !== null) {
+        //     console.log(`Current layer saved: ${K7[this.savedLayer]}`);
+        // }
     }
 
     reset() {
