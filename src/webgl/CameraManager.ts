@@ -2,6 +2,7 @@ import { WebGPURenderer } from 'three/webgpu';
 import { PerspectiveCamera } from 'three/webgpu';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { FolderApi, FolderParams, Pane } from 'tweakpane';
+import inputManager from '../game/InputManager';
 
 type CameraManagerOptions = {
     renderer: WebGPURenderer;
@@ -71,6 +72,9 @@ export default class CameraManager {
 
     setupEventListeners() {
         this.controls.addEventListener('change', this.controlsChangeHandler.bind(this));
+        inputManager.on("change-camera", () => {
+            console.log("Camera changed !");
+        });
     }
 
     controlsChangeHandler() {
