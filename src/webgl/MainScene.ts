@@ -5,9 +5,9 @@ import { BoxGeometry } from 'three/webgpu';
 import { Scene } from 'three/webgpu';
 import { Pane } from 'tweakpane';
 import CameraManager from './CameraManager';
-import Game from '../game/Game';
 import { K7 } from '../constant/K7';
 import Layer from './Objects/Layer';
+import Character from './Character';
 
 type SceneOptions = {
     renderer: WebGPURenderer;
@@ -28,6 +28,7 @@ export default class MainScene extends Scene {
     layerR: Layer;
     layerB: Layer;
     layerG: Layer;
+    character: Character;
 
     constructor(options: SceneOptions) {
         super();
@@ -67,6 +68,9 @@ export default class MainScene extends Scene {
         this.layerB = new Layer(K7[2], K7[2]);
         this.layerB.add(this.cubeB);
         this.add(this.layerB);
+
+        this.character = new Character();
+        this.add(this.character);
     }
 
     createCamera() {
