@@ -5,8 +5,9 @@ import * as THREE from 'three/webgpu';
 import { DRACOLoader, type GLTF, GLTFLoader } from 'three/examples/jsm/Addons.js';
 import { atlases } from './atlases';
 import { AtlasData, AtlasResource } from './types';
+import { EventEmitter } from '../../utils/EventEmitter';
 
-export default class AtlasLoader {
+export default class AtlasManager extends EventEmitter {
     declare items: { [key: string]: { texture: THREE.Texture; atlas: AtlasData } };
     declare toLoad: number;
     declare loaded: number;
@@ -15,6 +16,7 @@ export default class AtlasLoader {
     };
 
     constructor() {
+        super();
         // Options
         this.toLoad = atlases.length;
         this.loaded = 0;
@@ -42,8 +44,15 @@ export default class AtlasLoader {
         this.loaded++;
 
         if (this.loaded === this.toLoad) {
-            console.log(this.items);
-            // this.trigger('ready');
+            this.trigger('ready');
         }
+    }
+
+    getObjectFromAtlas(atlasName: string, objName: string) {
+        const atlas = this.items[atlasName];
+        if (!atlas) throw new Error(`No atlas found with name : ${atlasName}`);
+        const obj = atlas.atlas.frames.find((f) => f.filename === objName);
+        if (!obj) console.error('no object found with name: ', atlasName);
+        return obj;
     }
 }

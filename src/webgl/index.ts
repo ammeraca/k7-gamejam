@@ -1,7 +1,7 @@
 import { WebGPURenderer } from 'three/webgpu';
 import { Pane } from 'tweakpane';
 import MainScene from './MainScene';
-import AtlasLoader from '../game/atlas/AltasLoader';
+import AtlasManager from '../game/atlas/AltasManager';
 import Game from '../game/Game';
 
 export default class WebGLApp {
@@ -10,7 +10,7 @@ export default class WebGLApp {
 
     declare renderer: WebGPURenderer;
     declare debugger: Pane;
-	atlasLoader: AtlasLoader;
+	declare atlasLoader: AtlasLoader;
 
     declare scene: MainScene;
     declare game: Game;
@@ -43,7 +43,8 @@ export default class WebGLApp {
     }
 
     async createAtlasLoader() {
-        const atlasLoader = new AtlasLoader();
+        const atlasLoader = new AtlasManager();
+        atlasLoader.on('ready', () => console.log('ready'));
         await atlasLoader.startLoading();
         return atlasLoader;
     }

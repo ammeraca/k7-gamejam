@@ -1,4 +1,4 @@
-import { testAtlas } from './imports/atlases';
+import { testAtlas } from './imports/atlasDatas';
 import { AtlasResource } from './types';
 
 //resourcePath,

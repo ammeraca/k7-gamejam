@@ -67,7 +67,7 @@ export default class CameraManager {
 
         if (savedPosition) this.camera.position.set(savedPosition.x, savedPosition.y, savedPosition.z);
         if (savedTarget) controls.target.set(savedTarget.x, savedTarget.y, savedTarget.z);
-
+        controls.enabled = false;
         controls.update();
 
         return controls;
@@ -116,6 +116,7 @@ export default class CameraManager {
             sessionStorage.removeItem('cameraTarget');
             this.resetCameraPosition();
         });
+        cameraFolder.addBinding(this.controls, 'enabled')
 
         return cameraFolder;
     }
