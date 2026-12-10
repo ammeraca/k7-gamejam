@@ -1,7 +1,8 @@
-import { WebGPURenderer } from 'three/webgpu';
+import { OrthographicCamera, WebGPURenderer } from 'three/webgpu';
 import { PerspectiveCamera } from 'three/webgpu';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { FolderApi, FolderParams, Pane } from 'tweakpane';
+import * as THREE from 'three/webgpu';
 import inputManager from '../game/InputManager';
 
 type CameraManagerOptions = {
@@ -14,11 +15,13 @@ type CameraManagerOptions = {
 export default class CameraManager {
     renderer: WebGPURenderer;
     debugger: Pane;
-    camera: PerspectiveCamera;
+    camera: OrthographicCamera;
     renderWidth: number;
     renderHeight: number;
     controls: OrbitControls;
     debugFolder: FolderApi;
+    private readonly viewSize = 10;
+    declare aspect: number
 
     constructor(options: CameraManagerOptions) {
         this.renderer = options.renderer;
@@ -35,9 +38,17 @@ export default class CameraManager {
     }
 
     createCamera() {
-        const camera = new PerspectiveCamera(45, this.renderWidth / this.renderHeight, 0.1, 50000);
+        const camera = new THREE.OrthographicCamera(
+            (-this.viewSize * this.aspect) / 2, // left
+            (this.viewSize * this.aspect) / 2, // right
+            this.viewSize / 2, // top
+            -this.viewSize / 2, // bottom
+            0.1, // near
+            100, // far
+        );
 
         camera.position.z = 5;
+        camera.lookAt(0, 0, 0)
 
         return camera;
     }
@@ -65,8 +76,13 @@ export default class CameraManager {
     resize(width: number, height: number) {
         this.renderWidth = width;
         this.renderHeight = height;
+        this.aspect = this.renderWidth / this.renderHeight;
 
-        this.camera.aspect = this.renderWidth / this.renderHeight;
+        this.camera.left = (-this.viewSize * this.aspect) / 2;
+        this.camera.right = (this.viewSize * this.aspect) / 2;
+        this.camera.top = this.viewSize / 2;
+        this.camera.bottom = -this.viewSize / 2;
+        this.camera.updateProjectionMatrix(); // indispensable
         this.camera.updateProjectionMatrix();
     }
 
@@ -94,10 +110,7 @@ export default class CameraManager {
 
         const cameraFolder = this.debugger.addFolder({ title: 'Camera' });
 
-        cameraFolder.addBinding(this.camera, 'fov', { min: 15, max: 100 }).on('change', cameraChangedHandler);
-        cameraFolder.addBinding(this.camera, 'near', { min: 0.00001, max: 10 }).on('change', cameraChangedHandler);
-        cameraFolder.addBinding(this.camera, 'far', { min: 1, max: 1000 }).on('change', cameraChangedHandler);
-        cameraFolder.addBinding(this.controls, 'enabled');
+        cameraFolder.addBinding(this.camera, 'zoom', { min: 1, max: 5 }).on('change', cameraChangedHandler);
         cameraFolder.addButton({ title: 'Reset Camera' }).on('click', () => {
             sessionStorage.removeItem('cameraPosition');
             sessionStorage.removeItem('cameraTarget');
