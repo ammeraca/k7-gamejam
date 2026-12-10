@@ -1,6 +1,7 @@
 import { WebGPURenderer } from 'three/webgpu';
 import { Pane } from 'tweakpane';
 import MainScene from './MainScene';
+import Game from '../game/Game';
 
 export default class WebGLApp {
     renderWidth: number;
@@ -10,6 +11,7 @@ export default class WebGLApp {
     declare debugger: Pane;
 
     declare scene: MainScene;
+    declare game: Game;
 
     constructor(options = {}) {
         this.renderWidth = window.innerWidth;
@@ -17,6 +19,8 @@ export default class WebGLApp {
     }
 
     async init() {
+        this.game = new Game();
+        this.game.init();
         this.renderer = await this.createRenderer();
         this.debugger = this.createDebugger();
         this.scene = this.createMainScene();
