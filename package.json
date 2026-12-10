@@ -20,6 +20,7 @@
         "vite-plugin-glsl": "^1.6.2"
     },
     "dependencies": {
+        "axis-api": "github:gobelins-axis/axis-api",
         "three": "^0.186.1",
         "tweakpane": "^4.0.5"
     }
