@@ -5,6 +5,9 @@ import { BoxGeometry } from 'three/webgpu';
 import { Scene } from 'three/webgpu';
 import { Pane } from 'tweakpane';
 import CameraManager from './CameraManager';
+import Game from '../game/Game';
+import { K7 } from '../constant/K7';
+import Layer from './Objects/Layer';
 
 type SceneOptions = {
     renderer: WebGPURenderer;
@@ -19,6 +22,12 @@ export default class MainScene extends Scene {
     cameraManager: CameraManager;
     renderWidth: number;
     renderHeight: number;
+    cubeR: Mesh;
+    cubeG: Mesh;
+    cubeB: Mesh;
+    layerR: Layer;
+    layerB: Layer;
+    layerG: Layer;
 
     constructor(options: SceneOptions) {
         super();
@@ -38,10 +47,26 @@ export default class MainScene extends Scene {
         this.background = new Color(0x000000);
 
         const geometry = new BoxGeometry(1, 1, 1);
-        const material = new MeshBasicMaterial({ color: 0xff0000 });
+        const materialRouge = new MeshBasicMaterial({ color: 0xff0000 });
+        const materialVert = new MeshBasicMaterial({ color: 0x00ff00 });
+        const materialBleu = new MeshBasicMaterial({ color: 0x0000ff });
 
-        const mesh = new Mesh(geometry, material);
-        this.add(mesh);
+        this.cubeR = new Mesh(geometry, materialRouge);
+        this.cubeG = new Mesh(geometry, materialVert);
+        this.cubeG.position.x = 2;
+        this.cubeB = new Mesh(geometry, materialBleu);
+        this.cubeB.position.x = -2;
+        this.layerR = new Layer(K7[0], K7[0]);
+        this.layerR.add(this.cubeR);
+        this.add(this.layerR);
+
+        this.layerG = new Layer(K7[1], K7[1]);
+        this.layerG.add(this.cubeG);
+        this.add(this.layerG);
+
+        this.layerB = new Layer(K7[2], K7[2]);
+        this.layerB.add(this.cubeB);
+        this.add(this.layerB);
     }
 
     createCamera() {

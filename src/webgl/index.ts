@@ -21,6 +21,7 @@ export default class WebGLApp {
     async init() {
         this.game = new Game();
         this.game.init();
+
         this.renderer = await this.createRenderer();
         this.debugger = this.createDebugger();
         this.scene = this.createMainScene();
