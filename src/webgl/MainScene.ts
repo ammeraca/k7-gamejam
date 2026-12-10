@@ -71,6 +71,13 @@ export default class MainScene extends Scene {
 
         this.character = new Character();
         this.add(this.character);
+
+        const characterFolder = this.debugger.addFolder({ title: 'Character' });
+        characterFolder.addBinding(this.character, 'speed', {
+            min: 0.01,
+            max: 0.5,
+            step: 0.01,
+        });
     }
 
     createCamera() {

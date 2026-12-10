@@ -21,7 +21,6 @@ export default class Character extends Group {
     }
 
     move(x: number) {
-        console.log(`Moving character to x: ${x}`);
         this.position.x -= x * this.speed;
     }
 
