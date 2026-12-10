@@ -3,14 +3,14 @@ import { Axis } from "axis-api";
 import { AxisController, GamepadController, KeyboardController } from "../constant/ControllerProfile";
 import { EventEmitter } from "../utils/EventEmitter";
 
-export default class InputManager extends EventEmitter {
+class InputManager extends EventEmitter {
 
     gamepadEmulator: any;
     jumpButton: any;
     saveColorButton: any;
     cameraButton: any;
     jumpButtonPressed: boolean = false;
-
+    previousJoystickPosition: { x: number } = { x: 0 };
 
     constructor() {
         super();
@@ -45,6 +45,7 @@ export default class InputManager extends EventEmitter {
         Axis.registerGamepadEmulatorKeys(this.gamepadEmulator, GamepadController.saveColor, AxisController.saveColor, 1);
         Axis.registerGamepadEmulatorKeys(this.gamepadEmulator, GamepadController.camera, AxisController.camera, 1);
 
+        Axis.joystick1.setGamepadEmulatorJoystick(this.gamepadEmulator, 0); // 0 is the joystick index of the gamepad, usually the one on the left side
 
         this.update();
 
@@ -68,7 +69,7 @@ export default class InputManager extends EventEmitter {
                 return;
             }
             this.jumpButtonPressed = false;
-            this.trigger("stop-jump");
+            this.trigger("jump-released");
         });
 
         this.saveColorButton.addEventListener("keydown", () => {
@@ -79,6 +80,45 @@ export default class InputManager extends EventEmitter {
             this.trigger("change-camera");
         });
 
+        Axis.joystick1.addEventListener("joystick:move", (e: { position: { x: number } }) => {
+
+            if (e.position.x !== 0) {
+                this.trigger("joystick-move", [e.position.x]);
+
+            } else if (this.previousJoystickPosition.x !== 0) {
+                this.trigger("joystick-move", [e.position.x]);
+                this.trigger("joystick-released");
+
+            } else {
+                return;
+            }
+
+            this.previousJoystickPosition.x = e.position.x;
+
+        });
+
+        Axis.joystick1.addEventListener("joystick:quickmove", (e: { direction: string }) => {
+
+            if (e.direction === "left") {
+                this.trigger("joystick-left");
+
+            };
+            if (e.direction === "right") {
+                this.trigger("joystick-right");
+
+            };
+            if (e.direction === "up") {
+                this.trigger("joystick-up");
+
+            };
+            if (e.direction === "down") {
+                this.trigger("joystick-down");
+
+            };
+
+        });
+
+
     }
 
     update() {
@@ -88,3 +128,7 @@ export default class InputManager extends EventEmitter {
     }
 
 }
+
+const inputManager = new InputManager();
+
+export default inputManager;
