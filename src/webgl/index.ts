@@ -6,10 +6,10 @@ export default class WebGLApp {
     renderWidth: number;
     renderHeight: number;
 
-    renderer: WebGPURenderer;
-    debugger: Pane;
+    declare renderer: WebGPURenderer;
+    declare debugger: Pane;
 
-    scene: MainScene;
+    declare scene: MainScene;
 
     constructor(options = {}) {
         this.renderWidth = window.innerWidth;
