@@ -1,20 +1,20 @@
-import { Color, PerspectiveCamera, WebGLRenderer } from 'three';
-import { MeshBasicMaterial } from 'three';
-import { Mesh } from 'three';
-import { BoxGeometry } from 'three';
-import { Scene } from 'three';
+import { Color, PerspectiveCamera, WebGPURenderer } from 'three/webgpu';
+import { MeshBasicMaterial } from 'three/webgpu';
+import { Mesh } from 'three/webgpu';
+import { BoxGeometry } from 'three/webgpu';
+import { Scene } from 'three/webgpu';
 import { Pane } from 'tweakpane';
 import CameraManager from './CameraManager';
 
 type SceneOptions = {
-    renderer: WebGLRenderer;
+    renderer: WebGPURenderer;
     debugger: Pane;
     renderWidth: number;
     renderHeight: number;
 };
 
 export default class MainScene extends Scene {
-    renderer: WebGLRenderer;
+    renderer: WebGPURenderer;
     debugger: Pane;
     cameraManager: CameraManager;
     renderWidth: number;

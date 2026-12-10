@@ -1,17 +1,17 @@
-import { WebGLRenderer } from 'three';
-import { PerspectiveCamera } from 'three';
+import { WebGPURenderer } from 'three/webgpu';
+import { PerspectiveCamera } from 'three/webgpu';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { FolderApi, FolderParams, Pane } from 'tweakpane';
 
 type CameraManagerOptions = {
-    renderer: WebGLRenderer;
+    renderer: WebGPURenderer;
     debugger: Pane;
     renderWidth: number;
     renderHeight: number;
 };
 
 export default class CameraManager {
-    renderer: WebGLRenderer;
+    renderer: WebGPURenderer;
     debugger: Pane;
     camera: PerspectiveCamera;
     renderWidth: number;

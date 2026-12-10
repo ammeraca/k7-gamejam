@@ -1,4 +1,4 @@
-import { WebGLRenderer } from 'three';
+import { WebGPURenderer } from 'three/webgpu';
 import { Pane } from 'tweakpane';
 import MainScene from './MainScene';
 
@@ -6,7 +6,7 @@ export default class WebGLApp {
     renderWidth: number;
     renderHeight: number;
 
-    renderer: WebGLRenderer;
+    renderer: WebGPURenderer;
     debugger: Pane;
 
     scene: MainScene;
@@ -14,8 +14,10 @@ export default class WebGLApp {
     constructor(options = {}) {
         this.renderWidth = window.innerWidth;
         this.renderHeight = window.innerHeight;
+    }
 
-        this.renderer = this.createRenderer();
+    async init() {
+        this.renderer = await this.createRenderer();
         this.debugger = this.createDebugger();
         this.scene = this.createMainScene();
 
@@ -24,11 +26,11 @@ export default class WebGLApp {
         this.setupEventListeners();
     }
 
-    createRenderer() {
-        const renderer = new WebGLRenderer({
+    async createRenderer() {
+        const renderer = new WebGPURenderer({
             canvas: document.querySelector('canvas')!, //FIXME:
         });
-
+        await renderer.init();
         return renderer;
     }
 
