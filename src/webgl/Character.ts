@@ -17,11 +17,11 @@ export default class Character extends Group {
         const materialRouge = new MeshBasicMaterial({ color: 0xffffff });
         const mesh = new Mesh(geometry, materialRouge);
         this.add(mesh);
-        this.position.set(0, 0, -1); // Starting position
+        this.position.set(0, 0, 1); // Starting position
     }
 
     move(x: number) {
-        this.position.x -= x * this.speed;
+        this.position.x += x * this.speed;
     }
 
     dispose() {

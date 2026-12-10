@@ -19,6 +19,14 @@ export default class PlayerController {
 
     setupEventListeners() {
         inputManager.on("joystick-move", this.moveCharacter);
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "d") {
+                this.moveCharacter(0.9);
+            }
+            else if (event.key === "q") {
+                this.moveCharacter(-0.9);
+            }
+        });
     }
 
     addCharacter(character: Character) {
