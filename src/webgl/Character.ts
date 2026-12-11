@@ -5,9 +5,18 @@ import { webgl } from '../../main';
 export default class Character extends Group {
     maxSpeed = 5;
     damping = 10;
+    gravity = 10;
+    jumpSpeed = 5;
 
+    /**
+     * Inputs
+     */
     inputX = 0;
+    jumpPressed = false;
+
     velocityX = 0;
+    velocityY = 0;
+    grounded = false;
 
     constructor() {
         super();
@@ -17,6 +26,8 @@ export default class Character extends Group {
         const folder = webgl.scene.debugger.addFolder({ title: 'Character' });
         folder.addBinding(this, 'maxSpeed', { min: 1, max: 15, step: 0.1 });
         folder.addBinding(this, 'damping', { min: 1, max: 30, step: 0.5 });
+        folder.addBinding(this, 'gravity', { min: 1, max: 30, step: 0.5 });
+        folder.addBinding(this, 'jumpSpeed', { min: 1, max: 30, step: 0.5 });
     }
 
     initMesh() {
@@ -34,6 +45,10 @@ export default class Character extends Group {
         if (Math.abs(this.velocityX) < 0.001 && this.inputX === 0) this.velocityX = 0;
 
         this.position.x += this.velocityX * Game.instance.time.delta;
+
+        if (this.jumpPressed) this.velocityY = this.jumpSpeed / 1000;
+        this.velocityY -= (this.gravity / 1000000) * Game.instance.time.delta;
+        this.position.y += this.velocityY * Game.instance.time.delta
     }
 
     dispose() {

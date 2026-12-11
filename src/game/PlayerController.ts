@@ -4,7 +4,7 @@ import inputManager from "./InputManager";
 export default class PlayerController {
     characters: Character[] = [];
 
-    private keys = { left: false, right: false };
+    private keys = { left: false, right: false, space: false };
     private joystickX = 0;
 
     constructor() {
@@ -17,6 +17,12 @@ export default class PlayerController {
         inputManager.on('joystick-move', (x: number) => {
             this.joystickX = x;
         });
+        inputManager.on('jump', () => {
+            this.keys.space = true;
+        });
+        inputManager.on('jump-released', () => {
+            this.keys.space = false;
+        });
 
         document.addEventListener('keydown', (e) => this.setKey(e.key, true));
         document.addEventListener('keyup', (e) => this.setKey(e.key, false));
@@ -25,11 +31,13 @@ export default class PlayerController {
         window.addEventListener('blur', () => {
             this.keys.left = false;
             this.keys.right = false;
+            this.keys.space = false;
         });
     }
 
     private setKey(key: string, pressed: boolean) {
         if (key === 'd') this.keys.right = pressed;
+        // else if (key === ' ') this.keys.space = pressed;
         else if (key === 'q') this.keys.left = pressed;
     }
 
@@ -55,6 +63,7 @@ export default class PlayerController {
         const axis = this.axis;
         for (const character of this.characters) {
             character.inputX = axis;
+            character.jumpPressed = this.keys.space;
         }
     }
 }
