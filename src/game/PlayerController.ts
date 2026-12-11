@@ -2,31 +2,40 @@ import Character from "../webgl/Character";
 import inputManager from "./InputManager";
 
 export default class PlayerController {
-
-    // static instance: PlayerController | null = null;
-
     characters: Character[] = [];
+
+    private keys = { left: false, right: false };
+    private joystickX = 0;
 
     constructor() {
         this.setupEventListeners();
-
-        // if (PlayerController.instance) {
-        //     throw new Error("PlayerController instance already exists.");
-        // }
-
-        // PlayerController.instance = this;
     }
 
     setupEventListeners() {
-        inputManager.on("joystick-move", this.moveCharacter);
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "d") {
-                this.moveCharacter(0.9);
-            }
-            else if (event.key === "q") {
-                this.moveCharacter(-0.9);
-            }
+        // À adapter selon ce que ton InputManager envoie (je suppose un nombre entre -1 et 1,
+        // avec 0 quand le joystick est relâché)
+        inputManager.on('joystick-move', (x: number) => {
+            this.joystickX = x;
         });
+
+        document.addEventListener('keydown', (e) => this.setKey(e.key, true));
+        document.addEventListener('keyup', (e) => this.setKey(e.key, false));
+
+        // Évite une touche "coincée" si la fenêtre perd le focus
+        window.addEventListener('blur', () => {
+            this.keys.left = false;
+            this.keys.right = false;
+        });
+    }
+
+    private setKey(key: string, pressed: boolean) {
+        if (key === 'd') this.keys.right = pressed;
+        else if (key === 'q') this.keys.left = pressed;
+    }
+
+    get axis(): number {
+        const keyboard = (this.keys.right ? 1 : 0) - (this.keys.left ? 1 : 0);
+        return keyboard !== 0 ? keyboard : this.joystickX;
     }
 
     addCharacter(character: Character) {
@@ -35,26 +44,17 @@ export default class PlayerController {
 
     removeCharacter(character: Character) {
         const index = this.characters.indexOf(character);
-        if (index !== -1) {
-            this.characters.splice(index, 1);
-        }
+        if (index !== -1) this.characters.splice(index, 1);
     }
 
     resetCharacters() {
         this.characters = [];
     }
 
-    moveCharacter = (positionX: number) => {
-        this.characters.forEach(character => {
-            if (character) {
-
-                character.move(positionX);
-
-            } else {
-
-                console.warn("Character instance not found.");
-
-            }
-        });
+    update() {
+        const axis = this.axis;
+        for (const character of this.characters) {
+            character.inputX = axis;
+        }
     }
 }

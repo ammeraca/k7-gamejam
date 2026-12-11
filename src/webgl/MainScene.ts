@@ -28,7 +28,6 @@ export default class MainScene extends Scene {
     layerR: Layer;
     layerB: Layer;
     layerG: Layer;
-    character: Character;
 
     constructor(options: SceneOptions) {
         super();
@@ -47,44 +46,26 @@ export default class MainScene extends Scene {
 
         this.background = new Color(0x000000);
 
-        const geometry = new BoxGeometry(1, 1, 1);
-        const materialRouge = new MeshBasicMaterial({ color: 0xff0000 });
-        const materialVert = new MeshBasicMaterial({ color: 0x00ff00 });
-        const materialBleu = new MeshBasicMaterial({ color: 0x0000ff });
+        // const geometry = new BoxGeometry(1, 1, 1);
+        // const materialRouge = new MeshBasicMaterial({ color: 0xff0000 });
+        // const materialVert = new MeshBasicMaterial({ color: 0x00ff00 });
+        // const materialBleu = new MeshBasicMaterial({ color: 0x0000ff });
 
-        this.cubeR = new Mesh(geometry, materialRouge);
-        this.cubeG = new Mesh(geometry, materialVert);
-        this.cubeG.position.x = 2;
-        this.cubeB = new Mesh(geometry, materialBleu);
-        this.cubeB.position.x = -2;
-        this.layerR = new Layer(K7[0], K7[0]);
-        this.layerR.add(this.cubeR);
-        this.add(this.layerR);
+        // this.cubeR = new Mesh(geometry, materialRouge);
+        // this.cubeG = new Mesh(geometry, materialVert);
+        // this.cubeG.position.x = 2;
+        // this.cubeB = new Mesh(geometry, materialBleu);
+        // this.cubeB.position.x = -2;
+        // this.layerR = new Layer(K7[0], K7[0]);
+        // this.layerR.add(this.cubeR);
+        // this.add(this.layerR);
 
-        this.layerG = new Layer(K7[1], K7[1]);
-        this.layerG.add(this.cubeG);
-        this.add(this.layerG);
+        // this.layerG = new Layer(K7[1], K7[1]);
+        // this.layerG.add(this.cubeG);
+        // this.add(this.layerG);
 
-        this.layerB = new Layer(K7[2], K7[2]);
-        this.layerB.add(this.cubeB);
-        this.add(this.layerB);
-
-        this.character = new Character();
-        this.add(this.character);
-
-        const characterFolder = this.debugger.addFolder({ title: 'Character' });
-        characterFolder.addBinding(this.character, 'speed', {
-            min: 0.01,
-            max: 0.5,
-            step: 0.01,
-        });
-    }
-
-    createCamera() {
-        const camera = new PerspectiveCamera(45, this.renderWidth / this.renderHeight, 0.1, 500);
-
-        camera.position.z = 5;
-
-        return camera;
+        // this.layerB = new Layer(K7[2], K7[2]);
+        // this.layerB.add(this.cubeB);
+        // this.add(this.layerB);
     }
 }
