@@ -7,9 +7,9 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 1.png',
             frame: {
-                x: 10,
-                y: 10,
-                w: 502,
+                x: 1,
+                y: 1,
+                w: 1264,
                 h: 502,
             },
             rotated: false,
@@ -17,19 +17,19 @@ export const testAtlas: AtlasData = {
             spriteSourceSize: {
                 x: 0,
                 y: 0,
-                w: 502,
+                w: 1264,
                 h: 502,
             },
             sourceSize: {
-                w: 502,
+                w: 1264,
                 h: 502,
             },
         },
         {
             filename: 'Rectangle 2.png',
             frame: {
-                x: 10,
-                y: 524,
+                x: 1267,
+                y: 1,
                 w: 502,
                 h: 502,
             },
@@ -49,8 +49,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 3.png',
             frame: {
-                x: 10,
-                y: 1038,
+                x: 1,
+                y: 1341,
                 w: 502,
                 h: 502,
             },
@@ -70,29 +70,29 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 4.png',
             frame: {
-                x: 524,
-                y: 10,
-                w: 502,
-                h: 502,
+                x: 1,
+                y: 505,
+                w: 834,
+                h: 834,
             },
             rotated: false,
             trimmed: false,
             spriteSourceSize: {
                 x: 0,
                 y: 0,
-                w: 502,
-                h: 502,
+                w: 834,
+                h: 834,
             },
             sourceSize: {
-                w: 502,
-                h: 502,
+                w: 834,
+                h: 834,
             },
         },
         {
             filename: 'Rectangle 5.png',
             frame: {
-                x: 10,
-                y: 524,
+                x: 1267,
+                y: 1,
                 w: 502,
                 h: 502,
             },
@@ -112,8 +112,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 6.png',
             frame: {
-                x: 10,
-                y: 10,
+                x: 505,
+                y: 1341,
                 w: 502,
                 h: 502,
             },
@@ -133,8 +133,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 7.png',
             frame: {
-                x: 524,
-                y: 10,
+                x: 837,
+                y: 505,
                 w: 502,
                 h: 502,
             },
@@ -154,8 +154,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 8.png',
             frame: {
-                x: 10,
-                y: 1038,
+                x: 1,
+                y: 1341,
                 w: 502,
                 h: 502,
             },
@@ -175,8 +175,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 9.png',
             frame: {
-                x: 1038,
-                y: 10,
+                x: 1341,
+                y: 505,
                 w: 502,
                 h: 502,
             },
@@ -196,8 +196,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 10.png',
             frame: {
-                x: 524,
-                y: 524,
+                x: 1009,
+                y: 1009,
                 w: 502,
                 h: 502,
             },
@@ -217,8 +217,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 11.png',
             frame: {
-                x: 10,
-                y: 10,
+                x: 505,
+                y: 1341,
                 w: 502,
                 h: 502,
             },
@@ -238,8 +238,8 @@ export const testAtlas: AtlasData = {
         {
             filename: 'Rectangle 12.png',
             frame: {
-                x: 524,
-                y: 1038,
+                x: 1009,
+                y: 1513,
                 w: 502,
                 h: 502,
             },
@@ -263,11 +263,11 @@ export const testAtlas: AtlasData = {
         image: 'export.png',
         format: 'RGBA8888',
         size: {
-            w: 1550,
-            h: 1550,
+            w: 1844,
+            h: 2016,
         },
         scale: '1',
         smartupdate:
-            '$TexturePacker:SmartUpdate:270102b7392be75162cad05b24d1ad31:0b2a8d43d7c4f9985b6b19dd09e62874:185eb20ff89eef12a33fc5f5044399c1$',
+            '$TexturePacker:SmartUpdate:b78f0fced744f68246f1aa23cb7e075d:7304f210dd0e8998b04b524386c901c0:185eb20ff89eef12a33fc5f5044399c1$',
     },
 };

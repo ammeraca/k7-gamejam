@@ -83,7 +83,6 @@ export default class CameraManager {
         this.camera.top = this.viewSize / 2;
         this.camera.bottom = -this.viewSize / 2;
         this.camera.updateProjectionMatrix(); // indispensable
-        this.camera.updateProjectionMatrix();
     }
 
     setupEventListeners() {

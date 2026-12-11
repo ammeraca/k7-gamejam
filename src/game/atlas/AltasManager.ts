@@ -55,4 +55,9 @@ export default class AtlasManager extends EventEmitter {
         if (!obj) console.error('no object found with name: ', atlasName);
         return obj;
     }
+    getMetaDataFromAtlas(atlasName: string) {
+        const atlas = this.items[atlasName];
+        if (!atlas) throw new Error(`No atlas found with name : ${atlasName}`);
+        return atlas.atlas.meta;
+    }
 }

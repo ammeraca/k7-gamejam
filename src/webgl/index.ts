@@ -10,7 +10,6 @@ export default class WebGLApp {
 
     declare renderer: WebGPURenderer;
     declare debugger: Pane;
-	declare atlasLoader: AtlasLoader;
 
     declare scene: MainScene;
     declare game: Game;
@@ -21,13 +20,11 @@ export default class WebGLApp {
     }
 
     async init() {
-        this.game = new Game();
-        this.game.init();
-
         this.renderer = await this.createRenderer();
         this.debugger = this.createDebugger();
         this.scene = this.createMainScene();
-        this.atlasLoader = await this.createAtlasLoader();
+        this.game = new Game();
+        await this.game.init();
 
         this.resize();
 
@@ -40,13 +37,6 @@ export default class WebGLApp {
         });
         await renderer.init();
         return renderer;
-    }
-
-    async createAtlasLoader() {
-        const atlasLoader = new AtlasManager();
-        atlasLoader.on('ready', () => console.log('ready'));
-        await atlasLoader.startLoading();
-        return atlasLoader;
     }
 
     createMainScene() {
